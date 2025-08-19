@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Carrinho de Compras</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Seu Carrinho</h1>
+        <nav>
+            <a href="{{ url_for('mostrar_cardapio') }}">Voltar ao Cardápio</a>
+        </nav>
+    </header>
+
+    <main>
+        {% if carrinho %}
+        <ul class="carrinho-lista">
+            {% for item_hash, item in carrinho.items() %}
+            <li>
+                <div>
+                    <span>{{ item.quantidade }}x {{ item.nome }} - R${{ '%.2f' % (item.preco * item.quantidade) }}</span>
+                    {% if item.ingredientes %}
+                        <p class="ingredientes-carrinho">{{ ', '.join(item.ingredientes) }}</p>
+                    {% endif %}
+                </div>
+                <div class="acoes-carrinho">
+                    <a href="{{ url_for('remover_do_carrinho', item_hash=item_hash) }}" class="btn-remover">Remover</a>
+                </div>
+            </li>
+            {% endfor %}
+        </ul>
+        <div class="carrinho-total">
+            <h3>Total: R${{ '%.2f' % total }}</h3>
+            <a href="{{ url_for('checkout') }}" class="btn">Finalizar Pedido</a>
+        </div>
+        {% else %}
+        <p>Seu carrinho está vazio.</p>
+        {% endif %}
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Restaurante Exemplo</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Confirmação</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Pedido Confirmado!</h1>
+        <nav>
+            <a href="{{ url_for('mostrar_cardapio') }}">Voltar ao Cardápio</a>
+        </nav>
+    </header>
+    <main>
+        <p>Seu pedido foi recebido com sucesso. Em breve ele estará a caminho!</p>
+    </main>
+    <footer>
+        <p>&copy; 2025 Restaurante Exemplo</p>
+    </footer>
+</body>
+</html>

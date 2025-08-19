@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Início</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Bem-vindo ao Nosso Restaurante!</h1>
+        <nav>
+            <a href="{{ url_for('mostrar_cardapio') }}">Ver Cardápio</a>
+            <a href="{{ url_for('mostrar_carrinho') }}">Ver Carrinho</a>
+        </nav>
+    </header>
+    <main>
+        <p>Clique em "Ver Cardápio" para começar seu pedido.</p>
+    </main>
+    <footer>
+        <p>&copy; 2025 Restaurante Exemplo</p>
+    </footer>
+</body>
+</html>

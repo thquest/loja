@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Ingredientes</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Editar Ingredientes</h1>
+        <nav>
+            <a href="{{ url_for('mostrar_carrinho') }}">Voltar ao Carrinho</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="card-item container">
+            <img src="{{ item_original.imagem }}" alt="Imagem de {{ item_original.nome }}" class="item-img">
+            <h3>{{ item_original.nome }}</h3>
+            <p class="preco">R${{ '%.2f' % item_original.preco }}</p>
+            
+            <form action="{{ url_for('salvar_ingredientes') }}" method="post">
+                <input type="hidden" name="item_hash" value="{{ item_hash }}">
+                
+                <div class="ingredientes-container">
+                    <p class="ingredientes-titulo">Ingredientes Padrão:</p>
+                    {% for ingrediente in item_original.ingredientes_padrao %}
+                        <label class="ingrediente-label">
+                            <input type="checkbox" name="ingredientes" value="{{ ingrediente }}" 
+                                {% if ingrediente in item_no_carrinho.ingredientes %}checked{% endif %}>
+                            {{ ingrediente }}
+                        </label>
+                    {% endfor %}
+                </div>
+                
+                <div class="ingredientes-container">
+                    <p class="ingredientes-titulo">Adicionais (opcional):</p>
+                    {% for ingrediente in item_original.ingredientes_opcionais %}
+                        <label class="ingrediente-label">
+                            <input type="checkbox" name="ingredientes" value="{{ ingrediente }}" 
+                                {% if ingrediente in item_no_carrinho.ingredientes %}checked{% endif %}>
+                            {{ ingrediente }}
+                        </label>

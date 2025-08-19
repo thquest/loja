@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Cardápio</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Nosso Cardápio</h1>
+        <nav>
+            <a href="{{ url_for('mostrar_carrinho') }}">Ver Carrinho</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="secao-categorias">
+            <h2>Navegação Rápida</h2>
+            <div class="tabs-categorias">
+                <span class="tab-categoria active" data-categoria="Lanches">Lanches</span>
+                <span class="tab-categoria" data-categoria="Bebidas">Bebidas</span>
+                <span class="tab-categoria" data-categoria="Molhos">Molhos</span>
+                <span class="tab-categoria" data-categoria="Bomboniere">Bomboniere</span>
+            </div>
+        </div>
+
+        <div class="cardapio-secao active" data-categoria="Lanches">
+            <h2 class="categoria-titulo">Lanches</h2>
+            <div class="cardapio-grid">
+                {% for id, item in cardapio.items() %}
+                    {% if item.categoria == 'Lanches' %}
+                        <div class="card-item">
+                            {% if item.imagem %}
+                            <img src="{{ item.imagem }}" alt="Imagem de {{ item.nome }}" class="item-img">
+                            {% endif %}
+                            
+                            <h3>{{ item.nome }}</h3>
+                            {% if item.descricao %}
+                            <p class="descricao">{{ item.descricao }}</p>
+                            {% endif %}
+                            <p class="preco">R${{ '%.2f' % item.preco_base }}</p>
+                            
+                            <button class="btn btn-selecionar-item" data-item-id="{{ id }}">Adicionar ao Carrinho</button>
+                        </div>
+                    {% endif %}
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="cardapio-secao" data-categoria="Bebidas">
+            <h2 class="categoria-titulo">Bebidas</h2>
+            <div class="cardapio-grid">
+                {% for id, item in cardapio.items() %}
+                    {% if item.categoria == 'Bebidas' %}
+                        <div class="card-item">
+                            {% if item.imagem %}
+                            <img src="{{ item.imagem }}" alt="Imagem de {{ item.nome }}" class="item-img">
+                            {% endif %}
+                            
+                            <h3>{{ item.nome }}</h3>
+                            {% if item.descricao %}
+                            <p class="descricao">{{ item.descricao }}</p>
+                            {% endif %}
+                            <p class="preco">R${{ '%.2f' % item.preco_base }}</p>
+                            
+                            <button class="btn btn-selecionar-item" data-item-id="{{ id }}">Adicionar ao Carrinho</button>
+                        </div>
+                    {% endif %}
+                {% endfor %}
+            </div>
+        </div>
+        
+        <div class="cardapio-secao" data-categoria="Molhos">
+            <h2 class="categoria-titulo">Molhos</h2>
+            <div class="cardapio-grid">
+                {% for id, item in cardapio.items() %}
+                    {% if item.categoria == 'Molhos' %}
+                        <div class="card-item">
+                            {% if item.imagem %}
+                            <img src="{{ item.imagem }}" alt="Imagem de {{ item.nome }}" class="item-img">
+                            {% endif %}
+                            
+                            <h3>{{ item.nome }}</h3>
+                            {% if item.descricao %}
+                            <p class="descricao">{{ item.descricao }}</p>
+                            {% endif %}
+                            <p class="preco">R${{ '%.2f' % item.preco_base }}</p>
+                            
+                            <button class="btn btn-selecionar-item" data-item-id="{{ id }}">Adicionar ao Carrinho</button>
+                        </div>
+                    {% endif %}
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="cardapio-secao" data-categoria="Bomboniere">
+            <h2 class="categoria-titulo">Bomboniere</h2>
+            <div class="cardapio-grid">
+                {% for id, item in cardapio.items() %}
+                    {% if item.categoria == 'Bomboniere' %}
+                        <div class="card-item">
+                            {% if item.imagem %}
+                            <img src="{{ item.imagem }}" alt="Imagem de {{ item.nome }}" class="item-img">
+                            {% endif %}
+                            
+                            <h3>{{ item.nome }}</h3>
+                            {% if item.descricao %}
+                            <p class="descricao">{{ item.descricao }}</p>
+                            {% endif %}
+                            <p class="preco">R${{ '%.2f' % item.preco_base }}</p>
+                            
+                            <button class="btn btn-selecionar-item" data-item-id="{{ id }}">Adicionar ao Carrinho</button>
+                        </div>
+                    {% endif %}
+                {% endfor %}
+            </div>
+        </div>
+    </main>
+
+    <div class="painel-lateral" id="painel-lateral">
+        <form action="{{ url_for('adicionar_ao_carrinho') }}" method="post" id="form-item">
+            <button type="button" class="btn-fechar" id="btn-fechar-painel">&times;</button>
+            
+            <div class="item-detalhes">
+                <img src="" alt="" id="item-imagem-painel" class="item-img-painel">
+                <h3 id="item-nome-painel"></h3>
+                <p class="descricao" id="item-descricao-painel"></p>
+                <input type="hidden" name="item_id" id="item-id-input">
+            </div>
+
+            <div class="ingredientes-container" id="ingredientes-padrao-painel">
+                <h4>Ingredientes Padrão:</h4>
+                <div class="ingredientes-pills-grid">
+                </div>
+            </div>
+
+            <div class="ingredientes-container" id="ingredientes-opcionais-painel">
+                <h4>Adicionais (opcional):</h4>
+                <div class="ingredientes-pills-grid">
+                </div>
+            </div>
+
+            <div class="painel-rodape">
+                <span class="total-preco">Total: R$<span id="preco-total-painel">0.00</span></span>
+                <button type="submit" class="btn">Adicionar ao Carrinho</button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        const cardapioData = {{ cardapio | tojson }};
+    </script>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
